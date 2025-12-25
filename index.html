@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Lucida Calligraphy", "Lucida Handwriting", "Brush Script MT", cursive;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+button {
+  font-family: 'Segoe UI', sans-serif;
+}
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
+  animation: fade 1s ease;
+}
+
+.active { display: block; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: 3em; }
+p  { font-size: 1.2em; max-width: 800px; margin: auto; }
+
+button {
+  margin-top: 30px;
+  padding: 15px 35px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.secondary { background: #6c757d; }
+
+/* Floating shapes */
+.shape {
+  position: absolute;
+  opacity: 0.25;
+  animation: float 12s linear infinite;
+}
+
+.circle {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: #ffd6e0;
+}
+
+.square {
+  width: 70px; height: 70px;
+  background: #cdb4db;
+}
+
+.heart {
+  font-size: 60px;
+  color: #ff5d8f;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(0deg); }
+  to   { transform: translateY(-120vh) rotate(360deg); }
+}
+
+/* Backgrounds */
+.bg1 { background: linear-gradient(135deg,#0f2027,#2c5364); }
+.bg2 { background: linear-gradient(135deg,#41295a,#2F0743); }
+.bg3 { background: linear-gradient(135deg,#ff758c,#ff7eb3); }
+.bg4 { background: linear-gradient(135deg,#8360c3,#2ebf91); }
+.bg5 { background: linear-gradient(135deg,#ffb3c6,#ff8fab); color:#222; }
+.bg6 { background: linear-gradient(135deg,#11998e,#38ef7d); }
+.bg7 { background: linear-gradient(135deg,#ff5d8f,#ffb3c6); }
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Appreciation */
+.appreciation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.app-card {
+  background: rgba(255,255,255,0.18);
+  padding: 15px;
+  border-radius: 20px;
+}
+
+.app-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+/* Box */
+.box {
+  background: rgba(255,255,255,0.2);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+audio { display: none; }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page bg1 active" id="p1">
+  <h1>🎄 Merry Christmas 🎄</h1>
+  <p>Someone special deserves something special.</p>
+  <button onclick="start(2)">Open Your Gift 🎁</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page bg2" id="p2">
+  <h1>✨ Just So You Know ✨</h1>
+  <p>You walked into my life quietly,<br>and somehow made it brighter.</p>
+  <button onclick="go(3)">Next 💫</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page bg3" id="p3">
+  <h1>📸 Memories</h1>
+  <div class="gallery">
+    <img src="img1.jpg"><img src="img2.jpg">
+    <img src="img3.jpg"><img src="img4.jpg">
+  </div>
+  <button onclick="go(4)">Something About You 🌷</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page bg4" id="p4">
+  <h1>🌷 What I See in You 🌷</h1>
+  <div class="appreciation-grid">
+    <div class="app-card"><img src="img5.jpg"><p>Your smile makes moments softer.</p></div>
+    <div class="app-card"><img src="img6.jpg"><p>You carry kindness so naturally.</p></div>
+    <div class="app-card"><img src="img7.jpg"><p>Your calm feels safe to be around.</p></div>
+    <div class="app-card"><img src="img8.jpg"><p>You make simple things beautiful.</p></div>
+  </div>
+  <button onclick="go(5)">A Secret 💌</button>
+</div>
+
+<!-- PAGE 5 (BIG ROMANTIC CONFESSION) -->
+<div class="page bg6" id="p5">
+  <h1>💌 From My Heart 💌</h1>
+
+  <div class="box">
+    <p style="font-size: 1.5em; line-height: 1.8;">
+      I didn’t plan this.<br><br>
+
+      I didn’t wake up one day and decide to feel this way.<br>
+      It happened slowly… quietly… honestly.<br><br>
+
+      Somewhere between the little moments,<br>
+      the laughs, the silence, and the comfort,<br>
+      you became someone my heart feels safe with.<br><br>
+
+      Being around you feels warm.<br>
+      Being with you feels easy.<br>
+      And thinking about you feels… right.<br><br>
+
+      I don’t promise perfection,<br>
+      but I promise sincerity,<br>
+      care,<br>
+      and a heart that chooses you—every time.
+    </p>
+  </div>
+
+  <button onclick="go(6)">One Last Question 💍</button>
+</div>
+
+<!-- PAGE 6 (PINK PROPOSAL) -->
+<div class="page bg7" id="p6">
+  <h1>💖 Will You Be Mine? 💖</h1>
+  <button onclick="go(7)">Yes 💕</button>
+  <button class="secondary" onclick="go(1)">No 🤍</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page bg6" id="p7">
+  <h1>🎉 Congratulations 🎉</h1>
+  <p>This is the beginning of something beautiful.</p>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+function start(n){
+  document.getElementById('music').play();
+  go(n);
+}
+
+/* Create floating shapes */
+document.querySelectorAll('.page').forEach(page=>{
+  for(let i=0;i<12;i++){
+    let s=document.createElement('div');
+    let t=Math.random();
+    if(t<0.33){s.className='shape circle';}
+    else if(t<0.66){s.className='shape square';}
+    else {s.className='shape heart'; s.innerHTML='❤';}
+   s.style.left = Math.random() * 100 + '%';
+s.style.top = Math.random() * 100 + 'vh';   // 👈 THIS IS THE KEY
+s.style.animationDuration = (8 + Math.random() * 8) + 's';
+page.appendChild(s);
+  }
+});
+</script>
+
+</body>
+</html>
